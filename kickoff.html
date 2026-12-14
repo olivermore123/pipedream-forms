@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiring kickoff · Pipedream</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f6;font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;color:#15171c;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e6e8eb;display:flex;align-items:center;gap:10px;padding:12px 28px;font-weight:650;font-size:15px}
+.top .r{margin-left:auto;display:flex;gap:12px;align-items:center;font-weight:500;font-size:12.5px;color:#6b7079}
+.btn{border-radius:10px;padding:9px 16px;font-size:13.5px;font-weight:650;border:1px solid #dcdfe3;background:#fff;color:#15171c;cursor:pointer;font-family:inherit}
+.btn.pri{background:#15171c;border-color:#15171c;color:#fff}.btn.go{background:#1f9e6e;border-color:#1f9e6e;color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1120px;margin:26px auto 60px;padding:0 28px}
+.side{position:sticky;top:76px;align-self:start}
+.side h2{font-size:19px;margin:0 0 4px;line-height:1.25}.side p{color:#6b7079;font-size:13px;margin:0 0 18px;line-height:1.45}
+.nv{display:flex;flex-direction:column;gap:2px}
+.nv a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;font-size:13.5px;color:#3d424b;text-decoration:none;cursor:pointer}
+.nv a.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06);font-weight:650;color:#15171c}
+.nv b{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;border:1.5px solid #cfd3d8;color:#8b909a;flex:none}
+.nv b.fin{background:#1f9e6e;border-color:#1f9e6e;color:#fff}.nv small{margin-left:auto;color:#8b909a;font-size:11.5px}
+.meter{margin-top:18px;background:#fff;border-radius:10px;padding:12px;font-size:12.5px;color:#5b616b}
+.meter i{display:block;height:5px;background:#e6e8eb;border-radius:3px;margin-top:8px}.meter i b{display:block;height:5px;width:0;background:#1f9e6e;border-radius:3px;transition:width .3s}
+.card{background:#fff;border:1px solid #e6e8eb;border-radius:14px;padding:22px 24px;margin-bottom:16px;scroll-margin-top:80px}
+.card h3{margin:0 0 2px;font-size:16px}.card .h{color:#6b7079;font-size:13px;margin:0 0 16px}
+.f{margin:0 0 15px}.f>label{display:block;font-weight:600;font-size:13.5px;margin:0 0 4px}.f>label em{color:#b42318;font-style:normal;margin-left:2px}
+.f small{display:block;color:#8b909a;font-size:12px;margin:0 0 6px}
+input[type=text],input[type=url],textarea{width:100%;border:1px solid #dcdfe3;border-radius:9px;padding:9px 12px;font:inherit;font-size:13.5px;color:#15171c;background:#fff;outline:none}
+textarea{min-height:78px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{border-color:#1f9e6e;box-shadow:0 0 0 3px rgba(31,158,110,.12)}
+.miss input,.miss textarea{border-color:#d92d20;background:#fffafa}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #dcdfe3;border-radius:999px;padding:6px 12px;font-size:13px;background:#fff;cursor:pointer;font-family:inherit;color:#3d424b}
+.chip.on{background:#e8f4ee;border-color:#9fd3b9;color:#0b4d3a;font-weight:600}
+.list .li{display:flex;gap:8px;margin-bottom:6px}.list .li input{flex:1}
+.x{border:none;background:none;color:#8b909a;font-size:18px;cursor:pointer;padding:0 6px}
+.add{border:none;background:none;color:#0b6b50;font-weight:600;font-size:13px;cursor:pointer;padding:4px 0;font-family:inherit}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11.5px;color:#8b909a;font-weight:600;padding:0 6px 6px}td{padding:4px 6px;vertical-align:top}
+td input{padding:7px 10px;font-size:13px}
+.req{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid #dcdfe3;background:#fff;cursor:pointer;color:#c3c7cd;font-size:15px}
+.req.on{background:#e8f4ee;border-color:#9fd3b9;color:#0b6b50}
+.note{border-radius:10px;padding:11px 14px;font-size:13px;line-height:1.5;margin-bottom:16px}
+.note.ok{background:#f3f8f5;border:1px solid #cfe6da;color:#0b4d3a}.note.warn{background:#fdf6ea;border:1px solid #f0dcb4;color:#6a4a0c}
+.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 0}.foot span{color:#6b7079;font-size:12.5px}
+.done{max-width:620px;margin:60px auto;background:#fff;border:1px solid #e6e8eb;border-radius:16px;padding:34px}
+.done .ok{width:54px;height:54px;border-radius:50%;background:#e8f4ee;color:#1f9e6e;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:16px}
+.done h2{margin:0 0 8px;font-size:24px}.done p{color:#5b616b;font-size:14.5px;line-height:1.55;margin:0 0 14px}
+.sum{background:#f7f8f6;border-radius:10px;padding:14px;font-size:13px;line-height:1.8;color:#3d424b}
+.logo{width:24px;height:24px}
+.tw{overflow-x:auto}.tw table{min-width:560px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr);padding:0 14px;gap:12px}.side{position:static}.nv{flex-direction:row;overflow-x:auto}.nv a{white-space:nowrap}.meter{display:none}.two,.three{grid-template-columns:1fr}.top{padding:10px 14px}.top .when{display:none}.card{padding:18px 16px}}
+</style></head>
+<body>
+<div class="top"><svg class="logo" viewBox="0 0 26 26"><rect width="26" height="26" rx="7" fill="#1f9e6e"/><path d="M7 8h12l-4.5 5.5V18l-3 1.5v-6z" fill="#fff"/></svg>pipedream
+  <span class="r"><span class="when" id="when"></span><button class="btn pri" id="subTop" type="button">Submit kickoff</button></span></div>
+<div id="app"><div class="done" id="loading"><p>Loading your kickoff…</p></div></div>
+<script>
+/* Pipedream hiring kickoff form, served as a plain page (no Google page for the hiring manager).
+   Answers go to the Pipedream Kickoffs sheet through its Apps Script web app (doPost), sent without cookies,
+   so being signed in to several Google accounts can't break it. */
+var API = 'https://script.google.com/macros/s/AKfycbwubU0fw1kIHBl5mvuUMwW9BQearP1Ncn0LToqgX7WKTsjBTDwNrn4krWaMfNRFtUU/exec';
+window.__K = (new URLSearchParams(location.search)).get('k') || '';
+function api(body, keep){
+  return fetch(API, {method:'POST', credentials:'omit', redirect:'follow', keepalive: !!keep, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body)})
+    .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+}
+</script>
+<script>
+window.__start = function(BOOT){
+var S = [
+ {id:'basics', icon:'', name:'Basics', hint:'Who is involved.', q:[
+  {k:'title', l:'Job title', req:1, w:2},
+  {k:'team', l:'Team', ph:'e.g. Data Platform', w:2},
+  {k:'hm', l:'Hiring manager', req:1, w:2},
+  {k:'signoff', l:'Signed off by (leadership)', ph:'Name and role', w:2},
+  {k:'stakeholders', l:'Stakeholders and interviewers', t:'area', s:'Name – role, one per line'},
+  {k:'why', l:'Why is the role open?', t:'one', o:['New role','Backfill'], w:3},
+  {k:'hires', l:'How many hires?', ph:'1', w:3},
+  {k:'start', l:'Ideal start date', ph:'e.g. March 2027', w:3}]},
+ {id:'role', icon:'⭐ ', name:'The role', hint:'What the person will do, and how to sell it.', q:[
+  {k:'jd_link', l:'Link to the job description', ph:'https://…', t:'url'},
+  {k:'goals', l:'Top 3 goals or duties', req:1, t:'area', s:'What does success look like after 6 to 12 months?', ph:'1.\n2.\n3.'},
+  {k:'projects', l:'Specific projects they will handle', t:'area'},
+  {k:'selling', l:'Best selling points of this role', req:1, t:'area', s:'Why would a great person leave a good job for this?'},
+  {k:'frustrating', l:'What could be frustrating about it', t:'area', s:'Honest answers here stop the wrong people early.'},
+  {k:'level', l:'Level expected', req:1, ph:'e.g. Senior, Staff, IC4', w:3},
+  {k:'reports_to', l:'Reports to', ph:'Name or role', w:3},
+  {k:'team_size', l:'Team size', ph:'e.g. 6 engineers', w:3}]},
+ {id:'profile', icon:'🔥 ', name:'The profile', hint:'Who we are looking for. This becomes the scorecard every candidate is scored against.', q:[
+  {k:'skills', l:'Top 5 skills they must master', req:1, t:'area', s:'One per line. Be specific: “built streaming pipelines on Kafka” beats “data skills”.'},
+  {k:'must', l:'Must-haves: years, past roles, industry', req:1, t:'area'},
+  {k:'nice', l:'Nice to have', t:'area'},
+  {k:'vetos', l:'Vetos: automatic rejection', req:1, t:'area', s:'e.g. not hands-on, no right to work in the region'},
+  {k:'target_cos', l:'Companies or industries to look at', t:'area', w:2},
+  {k:'no_approach', l:'Companies NOT to approach', t:'area', s:'Clients, partners, anyone off limits', w:2},
+  {k:'alt_titles', l:'Other job titles that match'},
+  {k:'ideal', l:'Ideal profile: their career path', t:'area'},
+  {k:'examples', l:'Example profiles (links)', t:'list', s:'2 to 4 people who are the right shape, e.g. LinkedIn links.', ph:'https://…'},
+  {k:'best_internal', l:'Best performers in this role today (internal)', s:'Optional: helps us understand what great looks like.'}]},
+ {id:'process', icon:'🦾 ', name:'Hiring process', hint:'Each stage, who runs it and what it checks. Tick the stages that can’t be skipped.', q:[
+  {k:'stages', l:'Interview stages', t:'stages'},
+  {k:'case_link', l:'Case study or take-home link', ph:'https://… or “to be confirmed”'},
+  {k:'company_checks', l:'Company-wide checks for every hire', t:'area', s:'e.g. AI savviness: what good looks like at each stage'},
+  {k:'availability', l:'Your interview availability', s:'Days and times you can usually interview, so candidates book faster'}]},
+ {id:'practical', icon:'⚙️ ', name:'Practical', hint:'The details that stop late surprises.', q:[
+  {k:'locations', l:'Location(s)', req:1, w:2},
+  {k:'office', l:'Office policy', t:'one', o:['Office','Hybrid','Remote'], w:2},
+  {k:'pay', l:'Pay structure', t:'many', o:['Base','Bonus','Commission','Stock options'], w:2},
+  {k:'band', l:'Salary band', s:'Seen only by the recruiter', ph:'e.g. 90–110k', w:2},
+  {k:'visa', l:'Visa sponsorship', t:'one', o:['Yes','No','Case by case'], w:3},
+  {k:'languages', l:'Languages', ph:'e.g. English, French', w:3},
+  {k:'travel', l:'Travel', ph:'e.g. 10%', w:3},
+  {k:'other', l:'Anything else the recruiter should know?', t:'area'}]}
+];
+var app = document.getElementById('app'), when = document.getElementById('when'), subTop = document.getElementById('subTop');
+var B = BOOT || {ok:false};
+var A = (B.answers && typeof B.answers === 'object') ? B.answers : {};
+var dirty = false, timer = null, saving = false, locked = !!B.locked;
+function el(tag, attrs, kids){ var e = document.createElement(tag); if (attrs) for (var a in attrs){ if (a === 'text') e.textContent = attrs[a]; else if (a === 'cls') e.className = attrs[a]; else e.setAttribute(a, attrs[a]); } (kids || []).forEach(function(c){ if (c) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }); return e; }
+function setWhen(t){ when.textContent = t; }
+
+if (!B.ok) {
+  subTop.style.display = 'none';
+  app.appendChild(el('div', {cls:'done'}, [el('h2', {text:'This link isn’t working'}), el('p', {text:'Please ask your recruiter for a fresh link to the hiring kickoff.'})]));
+  return;
+}
+if (!A.title && B.job) A.title = B.job;
+if (!A.hm && B.hm) A.hm = B.hm;
+if (!Array.isArray(A.stages) || !A.stages.length) A.stages = [{stage:'Recruiter call', who:B.recruiter || 'Recruiter', focus:'Profile screen, must-haves, location, pay', req:true}, {stage:'Hiring manager', who:'', focus:'', req:true}, {stage:'', who:'', focus:'', req:false}];
+if (!Array.isArray(A.examples)) A.examples = A.examples ? [String(A.examples)] : [''];
+
+var grid = el('div', {cls:'grid'}), side = el('div', {cls:'side'}), main = el('div');
+var first = String(B.hm || '').split(' ')[0];
+side.appendChild(el('h2', {text: B.job || 'Hiring kickoff'}));
+side.appendChild(el('p', {text: (first ? 'Hiring kickoff for ' + first + '. ' : '') + 'About 15 minutes; it saves as you go, so you can close this page and come back to the same link.'}));
+var nv = el('div', {cls:'nv'}), meter = el('div', {cls:'meter'}), mtxt = el('span'), mbar = el('b');
+meter.appendChild(mtxt); meter.appendChild(el('i', null, [mbar]));
+side.appendChild(nv); side.appendChild(meter);
+grid.appendChild(side); grid.appendChild(main); app.appendChild(grid);
+
+if (locked) main.appendChild(el('div', {cls:'note warn', text:'The recruiter has locked this kickoff, so it can’t be changed any more. You can still read your answers.'}));
+else if (B.status === 'submitted') main.appendChild(el('div', {cls:'note ok', text:'You submitted this kickoff. You can still change answers here until the recruiter locks it; press “Update kickoff” when done.'}));
+
+var navs = {}, wraps = {};
+function val(k){ var v = A[k]; return v === undefined || v === null ? '' : v; }
+function filled(q){ var v = A[q.k]; if (q.t === 'list') return Array.isArray(v) && v.some(function(x){ return String(x).trim(); }); if (q.t === 'stages') return Array.isArray(v) && v.some(function(s){ return String(s.stage || '').trim(); }); return String(v || '').trim().length > 0; }
+function touch(){ dirty = true; if (locked) return; setWhen('Saving soon…'); clearTimeout(timer); timer = setTimeout(function(){ push(false); }, 1500); progress(); }
+
+function field(q){
+  var w = el('div', {cls:'f'}); wraps[q.k] = w;
+  var lab = el('label', {text:q.l}); if (q.req) lab.appendChild(el('em', {text:'*'})); w.appendChild(lab);
+  if (q.s) w.appendChild(el('small', {text:q.s}));
+  if (q.t === 'area' || !q.t || q.t === 'url') {
+    var i = q.t === 'area' ? el('textarea') : el('input', {type: q.t === 'url' ? 'url' : 'text'});
+    if (q.ph) i.placeholder = q.ph; i.value = val(q.k); i.disabled = locked;
+    i.addEventListener('input', function(){ A[q.k] = i.value; w.classList.remove('miss'); touch(); });
+    w.appendChild(i);
+  } else if (q.t === 'one' || q.t === 'many') {
+    var box = el('div', {cls:'chips'});
+    var cur = q.t === 'many' ? String(val(q.k)).split(', ').filter(Boolean) : [String(val(q.k))];
+    q.o.forEach(function(o){
+      var c = el('button', {type:'button', cls:'chip' + (cur.indexOf(o) >= 0 ? ' on' : ''), text:o}); c.disabled = locked;
+      c.addEventListener('click', function(){
+        if (q.t === 'one') { var on = c.classList.contains('on'); box.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); }); if (!on) c.classList.add('on'); A[q.k] = on ? '' : o; }
+        else { c.classList.toggle('on'); A[q.k] = Array.prototype.filter.call(box.querySelectorAll('.chip.on'), function(){ return true; }).map(function(x){ return x.textContent; }).join(', '); }
+        touch();
+      });
+      box.appendChild(c);
+    });
+    w.appendChild(box);
+  } else if (q.t === 'list') {
+    var list = el('div', {cls:'list'});
+    var draw = function(){
+      list.textContent = '';
+      A[q.k].forEach(function(v, n){
+        var row = el('div', {cls:'li'}), inp = el('input', {type:'url'}); inp.value = v; inp.placeholder = q.ph || ''; inp.disabled = locked;
+        inp.addEventListener('input', function(){ A[q.k][n] = inp.value; touch(); });
+        row.appendChild(inp);
+        if (A[q.k].length > 1 && !locked) { var x = el('button', {type:'button', cls:'x', text:'×', 'aria-label':'Remove'}); x.addEventListener('click', function(){ A[q.k].splice(n, 1); draw(); touch(); }); row.appendChild(x); }
+        list.appendChild(row);
+      });
+      if (!locked && A[q.k].length < 6) { var add = el('button', {type:'button', cls:'add', text:'+ Add another'}); add.addEventListener('click', function(){ A[q.k].push(''); draw(); }); list.appendChild(add); }
+    };
+    draw(); w.appendChild(list);
+  } else if (q.t === 'stages') {
+    var tb = el('table'), hold = el('div');
+    var drawS = function(){
+      tb.textContent = '';
+      tb.appendChild(el('tr', null, [el('th', {text:'Stage', style:'width:24%'}), el('th', {text:'Interviewers', style:'width:28%'}), el('th', {text:'What it assesses'}), el('th', {text:'Required', style:'width:70px'}), el('th', {style:'width:28px'})]));
+      A.stages.forEach(function(s, n){
+        var tr = el('tr');
+        ['stage','who','focus'].forEach(function(f){ var inp = el('input', {type:'text'}); inp.value = s[f] || ''; inp.disabled = locked; inp.placeholder = f === 'stage' ? 'Stage' : f === 'who' ? 'Names' : 'Focus and level hints'; inp.addEventListener('input', function(){ s[f] = inp.value; touch(); }); tr.appendChild(el('td', null, [inp])); });
+        var r = el('button', {type:'button', cls:'req' + (s.req ? ' on' : ''), text:'✓', 'aria-label':'Required stage'}); r.disabled = locked;
+        r.addEventListener('click', function(){ s.req = !s.req; r.classList.toggle('on', s.req); touch(); });
+        tr.appendChild(el('td', null, [r]));
+        var xt = el('td'); if (!locked && A.stages.length > 1) { var x = el('button', {type:'button', cls:'x', text:'×', 'aria-label':'Remove stage'}); x.addEventListener('click', function(){ A.stages.splice(n, 1); drawS(); touch(); }); xt.appendChild(x); } tr.appendChild(xt);
+        tb.appendChild(tr);
+      });
+    };
+    drawS(); w.appendChild(el('div', {cls:'tw'}, [tb]));
+    if (!locked) { var addS = el('button', {type:'button', cls:'add', text:'+ Add a stage'}); addS.addEventListener('click', function(){ if (A.stages.length < 12) { A.stages.push({stage:'', who:'', focus:'', req:false}); drawS(); } }); w.appendChild(addS); }
+  }
+  return w;
+}
+
+S.forEach(function(sec, si){
+  var card = el('div', {cls:'card', id:'s-' + sec.id});
+  card.appendChild(el('h3', {text: sec.icon + (si + 1) + ' · ' + sec.name}));
+  card.appendChild(el('p', {cls:'h', text: sec.hint}));
+  var i = 0;
+  while (i < sec.q.length) {
+    var q = sec.q[i];
+    if (q.w) { var n = q.w, row = el('div', {cls: n === 3 ? 'three' : 'two'}); for (var j = 0; j < n && i < sec.q.length && sec.q[i].w === n; j++, i++) row.appendChild(field(sec.q[i])); card.appendChild(row); }
+    else { card.appendChild(field(q)); i++; }
+  }
+  main.appendChild(card);
+  var a = el('a', null, [el('b', {text:String(si + 1)}), sec.name, el('small')]);
+  a.addEventListener('click', function(){ document.getElementById('s-' + sec.id).scrollIntoView({behavior:'smooth', block:'start'}); });
+  navs[sec.id] = a; nv.appendChild(a);
+});
+
+var foot = el('div', {cls:'foot'}), subBot = el('button', {type:'button', cls:'btn go', text:'Submit kickoff'}), later = el('button', {type:'button', cls:'btn', text:'Save and finish later'}), ft = el('span', {text:'Fields marked * are needed to submit.'});
+foot.appendChild(subBot); foot.appendChild(later); foot.appendChild(ft); main.appendChild(foot);
+if (B.status === 'submitted') { subBot.textContent = 'Update kickoff'; subTop.textContent = 'Update kickoff'; }
+if (locked) { subBot.disabled = subTop.disabled = later.disabled = true; }
+
+function progress(){
+  var all = 0, got = 0;
+  S.forEach(function(sec){
+    var r = 0, g = 0, any = 0, anyF = 0;
+    sec.q.forEach(function(q){ any++; if (filled(q)) anyF++; if (q.req) { r++; if (filled(q)) g++; } });
+    all += r; got += g;
+    var a = navs[sec.id], b = a.querySelector('b'), sm = a.querySelector('small');
+    var done = r ? g === r : anyF > 0; b.className = done ? 'fin' : ''; b.textContent = done ? '✓' : String(S.indexOf(sec) + 1);
+    sm.textContent = r ? g + '/' + r : '';
+  });
+  mtxt.textContent = got + ' of ' + all + ' required answers';
+  mbar.style.width = (all ? Math.round(100 * got / all) : 0) + '%';
+  return {all: all, got: got};
+}
+progress();
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { Object.keys(navs).forEach(function(k){ navs[k].classList.toggle('on', 's-' + k === e.target.id); }); } }); }, {rootMargin:'-40% 0px -55% 0px'});
+S.forEach(function(sec){ io.observe(document.getElementById('s-' + sec.id)); });
+
+function push(submit, done, keep){
+  if (locked) return;
+  if (saving) { clearTimeout(timer); timer = setTimeout(function(){ push(submit, done); }, 800); return; }
+  saving = true; clearTimeout(timer);
+  api({action:'save', k:window.__K, answers:A, submit:!!submit}, keep).then(function(r){
+    saving = false;
+    if (!r || !r.ok) { setWhen(r && r.error === 'locked' ? 'Locked by the recruiter' : 'Couldn’t save. Check your connection.'); if (done) done(false, r); return; }
+    dirty = false; var t = new Date(r.at); setWhen('Saved ' + t.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}));
+    if (done) done(true, r);
+  }).catch(function(){ saving = false; setWhen('Couldn’t save. Check your connection.'); if (done) done(false); });
+}
+function submit(){
+  var miss = [];
+  S.forEach(function(sec){ sec.q.forEach(function(q){ if (q.req && !filled(q)) { miss.push(q); wraps[q.k].classList.add('miss'); } }); });
+  if (miss.length) { ft.textContent = miss.length + ' required ' + (miss.length === 1 ? 'answer is' : 'answers are') + ' missing (marked in red).'; wraps[miss[0].k].scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  subBot.disabled = subTop.disabled = true; setWhen('Submitting…');
+  push(true, function(ok){
+    subBot.disabled = subTop.disabled = false;
+    if (!ok) { ft.textContent = 'That didn’t go through. Please try again in a moment.'; return; }
+    thanks();
+  });
+}
+function thanks(){
+  window.scrollTo(0, 0); app.textContent = ''; subTop.style.display = 'none';
+  var stages = (A.stages || []).filter(function(s){ return String(s.stage || '').trim(); }).length;
+  var ex = (A.examples || []).filter(function(x){ return String(x).trim(); }).length;
+  var p = progress();
+  var d = el('div', {cls:'done'}, [el('div', {cls:'ok', text:'✓'}), el('h2', {text:'Thanks' + (first ? ', ' + first : '') + '. That’s everything.'}),
+    el('p', {text:'Your answers are with the recruiter, who will come back to you with a search plan and the first profiles.'}),
+    el('div', {cls:'sum', text:(A.title || B.job) + ' · ' + p.got + ' of ' + p.all + ' required answers · ' + ex + ' example profile' + (ex === 1 ? '' : 's') + ' · ' + stages + ' interview stage' + (stages === 1 ? '' : 's')}),
+    el('p', {text:'Need to change something? Open the same link: your answers stay there until the recruiter locks them.', style:'margin-top:14px;font-size:13px'})]);
+  app.appendChild(d);
+}
+subBot.addEventListener('click', submit); subTop.addEventListener('click', submit);
+later.addEventListener('click', function(){ push(false, function(ok){ ft.textContent = ok ? 'Saved. Open the same link any time to carry on.' : 'Couldn’t save. Check your connection.'; }); });
+window.addEventListener('beforeunload', function(e){ if (dirty && !locked) { push(false, null, true); e.preventDefault(); e.returnValue = ''; } });
+};
+</script>
+<script>
+(function(){
+  var app = document.getElementById('app');
+  function fail(){ app.textContent = ''; window.__start({ok:false}); }
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(window.__K)) { fail(); return; }
+  api({action:'load', k:window.__K}).then(function(b){ app.textContent = ''; window.__start(b && b.ok ? b : {ok:false}); }).catch(function(){
+    app.textContent = '';
+    var d = document.createElement('div'); d.className = 'done';
+    var h = document.createElement('h2'); h.textContent = 'The form couldn’t load';
+    var p = document.createElement('p'); p.textContent = 'Please check your connection and refresh this page. If it still doesn’t load, let your recruiter know.';
+    d.appendChild(h); d.appendChild(p); app.appendChild(d); document.getElementById('subTop').style.display = 'none';
+  });
+})();
+</script>
+</body></html>
